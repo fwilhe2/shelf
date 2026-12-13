@@ -165,7 +165,7 @@ viewing and search are disabled until you configure their dependencies; see
 
 ### Build
 
-Requires Go 1.26 or newer.
+Requires Go 1.27 or newer.
 
 ```sh
 go build -o shelf .
@@ -273,8 +273,8 @@ share is planned; see [docs/office.md](docs/office.md).
 
 The container image includes grind's web page and enables office document
 viewing. Without the container, build or obtain the grind web page (`ui_web/dist`
-from grind commit 8bf5f12 or later). For example, create a container from
-`ghcr.io/fwilhe2/grind-web` and copy `/usr/share/grind/web` from it. Set
+from grind 0.7.0 or later). For example, create a container from
+`ghcr.io/fwilhe2/grind-web-static:0.7.0` and copy `/public` from it. Set
 `"office_dir"` in the config or `$SHELF_OFFICE_DIR` to that directory. Office
 document viewing is disabled if neither is set.
 

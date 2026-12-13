@@ -58,14 +58,14 @@ jobs:
           go-version-file: go.mod
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: test/browser/package-lock.json
-      - name: grind's web page, for the office tests
+      - name: grind 0.7.0's web page, for the office tests
         # The same build the container image includes (Containerfile).
         run: |
-          docker create --name grind-web ghcr.io/fwilhe2/grind-web:latest >/dev/null
-          docker cp grind-web:/usr/share/grind/web "$RUNNER_TEMP/grind-web"
+          docker create --name grind-web ghcr.io/fwilhe2/grind-web-static:0.7.0 >/dev/null
+          docker cp grind-web:/public "$RUNNER_TEMP/grind-web"
           echo "GRIND_WEB=$RUNNER_TEMP/grind-web" >> "$GITHUB_ENV"
       - name: Install Playwright and its browsers
         working-directory: test/browser
