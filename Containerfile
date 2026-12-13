@@ -12,18 +12,18 @@
 #
 # Pick another build of grind's page with --build-arg GRIND_WEB=IMAGE.
 
-ARG GRIND_WEB=ghcr.io/fwilhe2/grind-web:latest
+ARG GRIND_WEB=ghcr.io/fwilhe2/grind-web-static:0.7.0
 
 # grind's page is the same for every architecture. Keep only the precompressed
 # copy of each file (~10 MB instead of ~42 MB); shelf decompresses it for the
 # rare browser that does not accept gzip.
 FROM --platform=$BUILDPLATFORM ${GRIND_WEB} AS grind
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.26 AS office
-COPY --from=grind /usr/share/grind/web /office
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27 AS office
+COPY --from=grind /public /office
 RUN find /office -type f ! -name '*.gz' -exec sh -c 'test -f "$1.gz" && rm "$1" || true' _ {} \; \
  && test -f /office/index.html.gz
 
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.26 AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27 AS build
 ARG TARGETOS TARGETARCH
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -35,7 +35,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 
 # clerk, at a fixed commit, so its crates (and their licences) change only here.
 FROM docker.io/library/rust:1-slim-trixie AS clerk
-ARG CLERK_REV=5ec47eec0739d68fae22954513377a7e705f5dc3
+ARG CLERK_REV=bca3e8812af70e68c379a75011c8f07bd7aa4fa8
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates
 RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/fwilhe2/clerk "$CLERK_REV" \
  && git checkout -q FETCH_HEAD
