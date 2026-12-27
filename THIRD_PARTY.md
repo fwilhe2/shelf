@@ -90,6 +90,7 @@ Licences of the crates compiled into clerk (from `cargo tree`; the crate
 | `Apache-2.0 OR MIT` |
 | `(Apache-2.0 OR MIT) AND BSD-3-Clause` |
 | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
+| `BSL-1.0` |
 | `CC0-1.0` |
 | `CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception` |
 | `CC0-1.0 OR MIT-0 OR Apache-2.0` |
