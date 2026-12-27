@@ -55,7 +55,7 @@ they load (see [docs/search.md](docs/search.md)).
 
 | Component | Licence | Where |
 |---|---|---|
-| [grind](https://github.com/fwilhe2/grind)'s web page | AGPL-3.0-or-later | `/usr/share/grind/web`, copied from `ghcr.io/fwilhe2/grind-web-static:0.7.0`. Its own third-party components are listed in the page: command palette (Ctrl+K) ▸ *About this build*. |
+| [grind](https://github.com/fwilhe2/grind)'s web page | AGPL-3.0-or-later | `/usr/share/grind/web`, copied from `ghcr.io/fwilhe2/grind-web-static:0.10.0`. Its own third-party components are listed in the page: command palette (Ctrl+K) ▸ *About this build*. |
 
 `deploy/third-party.sh` collects these while the image is built, and **the
 build fails when they differ from the lists below**: a new package, a package
@@ -90,6 +90,7 @@ Licences of the crates compiled into clerk (from `cargo tree`; the crate
 | `Apache-2.0 OR MIT` |
 | `(Apache-2.0 OR MIT) AND BSD-3-Clause` |
 | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
+| `BSL-1.0` |
 | `CC0-1.0` |
 | `CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception` |
 | `CC0-1.0 OR MIT-0 OR Apache-2.0` |

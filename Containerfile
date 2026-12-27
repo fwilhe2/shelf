@@ -12,7 +12,7 @@
 #
 # Pick another build of grind's page with --build-arg GRIND_WEB=IMAGE.
 
-ARG GRIND_WEB=ghcr.io/fwilhe2/grind-web-static:0.7.0
+ARG GRIND_WEB=ghcr.io/fwilhe2/grind-web-static:0.10.0
 
 # grind's page is the same for every architecture. Keep only the precompressed
 # copy of each file (~10 MB instead of ~42 MB); shelf decompresses it for the
@@ -35,7 +35,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 
 # clerk, at a fixed commit, so its crates (and their licences) change only here.
 FROM docker.io/library/rust:1-slim-trixie AS clerk
-ARG CLERK_REV=bca3e8812af70e68c379a75011c8f07bd7aa4fa8
+ARG CLERK_REV=f7cf39050096ae512abd418f4187f903859765ca
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates
 RUN git init -q /src && cd /src && git fetch -q --depth 1 https://github.com/fwilhe2/clerk "$CLERK_REV" \
  && git checkout -q FETCH_HEAD
