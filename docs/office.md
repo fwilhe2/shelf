@@ -38,7 +38,7 @@ Needs grind 0.7.0 or later: shelf relies on the contract in grind's
   share permissions apply unchanged.
 - Edits stay in the browser; Save downloads a copy.
 - The container image copies the page from the published grind image
-  (`ghcr.io/fwilhe2/grind-web-static:0.7.0`, `/public`) and sets
+  (`ghcr.io/fwilhe2/grind-web-static:0.10.0`, `/public`) and sets
   `SHELF_OFFICE_DIR`. A plain `go build` keeps working without grind.
 
 ## Step 2 — save back (ODF only)

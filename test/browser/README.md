@@ -23,7 +23,7 @@ running; without one, "music plays" fails with `MEDIA_ERR_DECODE`. CI starts
 PulseAudio, which gives it a silent sink.
 
 `GRIND_WEB` is grind's built web page. Without it, the office tests are
-skipped; in CI it is copied from `ghcr.io/fwilhe2/grind-web-static:0.7.0`,
+skipped; in CI it is copied from `ghcr.io/fwilhe2/grind-web-static:0.10.0`,
 like the container image does, and required. The image's `/public` directory
 contains the page.
 
